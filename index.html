@@ -366,3 +366,352 @@ mostrarFrutas();
 
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blox Fruits Tracker</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #10131c;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+h1 { color: #ffd166; }
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-weight: bold;
+}
+
+.tab {
+  background: #292f40;
+  color: white;
+}
+
+.tab.active {
+  background: #ffd166;
+  color: #171717;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.stat {
+  background: #202638;
+  padding: 12px 18px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  color: #ffd166;
+  font-size: 22px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto 20px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #414b63;
+  background: #202638;
+  color: white;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.fruit {
+  background: #202638;
+  border: 1px solid #30394e;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fruit img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.fruit-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fruit-name {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.count {
+  color: #ffd166;
+  font-size: 14px;
+}
+
+.controls {
+  display: flex;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.controls button {
+  padding: 5px 11px;
+  background: #39445d;
+  color: white;
+}
+
+.controls button.add {
+  background: #247b52;
+}
+
+.controls button.remove {
+  background: #9b3b46;
+}
+
+.hidden { display: none; }
+
+.reset {
+  display: block;
+  margin: 25px auto;
+  background: #9b3b46;
+  color: white;
+}
+
+.empty {
+  text-align: center;
+  color: #aab2c5;
+  padding: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🍈 Blox Fruits Tracker</h1>
+  <p>Tu almacén personal de frutas</p>
+</header>
+
+<div class="tabs">
+  <button class="tab active" id="historyTab" onclick="changeTab('history')">
+    🎰 Historial de gacha
+  </button>
+  <button class="tab" id="inventoryTab" onclick="changeTab('inventory')">
+    🎒 Inventario actual
+  </button>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <strong id="total">0</strong>
+    Frutas totales
+  </div>
+  <div class="stat">
+    <strong id="different">0</strong>
+    Variedades
+  </div>
+</div>
+
+<input
+  type="text"
+  id="search"
+  placeholder="Buscar fruta..."
+  oninput="render()"
+>
+
+<div id="fruitGrid" class="grid"></div>
+
+<button class="reset" onclick="resetCurrent()">
+  Reiniciar esta sección
+</button>
+
+<script>
+const fruits = [
+  "Rocket", "Spin", "Blade", "Spring", "Bomb",
+  "Smoke", "Spike", "Flame", "Ice", "Sand",
+  "Dark", "Eagle", "Diamond", "Light", "Rubber",
+  "Ghost", "Magma", "Quake", "Buddha", "Love",
+  "Creation", "Spider", "Sound", "Phoenix", "Portal",
+  "Lightning", "Pain", "Blizzard", "Gravity", "T-Rex",
+  "Mammoth", "Dough", "Shadow", "Venom", "Gas",
+  "Spirit", "Yeti", "Tiger", "Magnet", "Kitsune",
+  "Control", "Dragon"
+];
+
+let history = JSON.parse(localStorage.getItem("bf_history") || "{}");
+let inventory = JSON.parse(localStorage.getItem("bf_inventory") || "{}");
+
+let currentTab = "history";
+
+function save() {
+  localStorage.setItem("bf_history", JSON.stringify(history));
+  localStorage.setItem("bf_inventory", JSON.stringify(inventory));
+}
+
+function changeTab(tab) {
+  currentTab = tab;
+
+  document.getElementById("historyTab").classList.toggle("active", tab === "history");
+  document.getElementById("inventoryTab").classList.toggle("active", tab === "inventory");
+
+  render();
+}
+
+function getData() {
+  return currentTab === "history" ? history : inventory;
+}
+
+function updateFruit(name, amount) {
+  const data = getData();
+
+  const current = Number(data[name] || 0);
+  const next = Math.max(0, current + amount);
+
+  if (next === 0) {
+    delete data[name];
+  } else {
+    data[name] = next;
+  }
+
+  save();
+  render();
+}
+
+function render() {
+  const data = getData();
+  const grid = document.getElementById("fruitGrid");
+  const search = document.getElementById("search").value.toLowerCase();
+
+  grid.innerHTML = "";
+
+  let total = 0;
+  let different = 0;
+
+  fruits.forEach(name => {
+    const count = Number(data[name] || 0);
+
+    total += count;
+    if (count > 0) different++;
+
+    if (!name.toLowerCase().includes(search)) return;
+
+    const imageName = {
+      "Lightning": "Rumble",
+      "Pain": "Paw",
+      "Creation": "Barrier"
+    }[name] || name;
+
+    const imageUrl =
+      "https://raw.githubusercontent.com/blackxscripts/blox-fruits/main/" +
+      imageName.replaceAll(" ", "_") + "_Fruit.png";
+
+    const card = document.createElement("div");
+    card.className = "fruit";
+
+    const img = document.createElement("img");
+    img.src = imageUrl;
+    img.alt = name;
+    img.onerror = () => img.style.display = "none";
+
+    const info = document.createElement("div");
+    info.className = "fruit-info";
+
+    const title = document.createElement("div");
+    title.className = "fruit-name";
+    title.textContent = name;
+
+    const amount = document.createElement("div");
+    amount.className = "count";
+    amount.textContent = "Cantidad: " + count;
+
+    const controls = document.createElement("div");
+    controls.className = "controls";
+
+    const minus = document.createElement("button");
+    minus.className = "remove";
+    minus.textContent = "−";
+    minus.onclick = () => updateFruit(name, -1);
+
+    const plus = document.createElement("button");
+    plus.className = "add";
+    plus.textContent = "+";
+    plus.onclick = () => updateFruit(name, 1);
+
+    controls.append(minus, plus);
+    info.append(title, amount, controls);
+    card.append(img, info);
+    grid.append(card);
+  });
+
+  if (grid.children.length === 0) {
+    grid.innerHTML = '<div class="empty">No se encontraron frutas.</div>';
+  }
+
+  document.getElementById("total").textContent = total;
+  document.getElementById("different").textContent = different;
+}
+
+function resetCurrent() {
+  const confirmReset = confirm(
+    "¿Seguro que quieres borrar esta sección? Esta acción no se puede deshacer."
+  );
+
+  if (!confirmReset) return;
+
+  if (currentTab === "history") {
+    history = {};
+  } else {
+    inventory = {};
+  }
+
+  save();
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
