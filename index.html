@@ -7,9 +7,7 @@
 <title>Blox Fruits Tracker</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -83,9 +81,7 @@ button {
   text-align: center;
 }
 
-.stat {
-  min-width: 100px;
-}
+.stat { min-width: 100px; }
 
 .stat strong {
   display: block;
@@ -93,9 +89,7 @@ button {
   color: #f5c542;
 }
 
-.search-box input {
-  width: 100%;
-}
+.search-box input { width: 100%; }
 
 #fruitGrid {
   display: grid;
@@ -112,11 +106,10 @@ button {
   transition: background 0.2s, border 0.2s;
 }
 
-/* Frutas que están guardadas en el inventario */
 .fruit.occupied {
   background: #174b35;
   border: 1px solid #2eaa70;
-  box-shadow: 0 0 8px rgba(46, 170, 112, 0.2);
+  box-shadow: 0 0 8px rgba(46,170,112,0.2);
 }
 
 .fruit img {
@@ -143,20 +136,15 @@ button {
 }
 
 .controls button {
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   font-size: 20px;
   background: #303849;
   color: white;
 }
 
-.controls button:first-child {
-  background: #247c50;
-}
-
-.controls button:last-child {
-  background: #9c3434;
-}
+.controls button:first-child { background: #247c50; }
+.controls button:last-child { background: #9c3434; }
 
 #resetButton {
   background: #9c3434;
@@ -164,23 +152,17 @@ button {
   margin-top: 15px;
 }
 
-.hidden {
-  display: none !important;
-}
+.hidden { display: none !important; }
 
 @media (max-width: 700px) {
-  body {
-    padding: 10px;
-  }
+  body { padding: 10px; }
 
   #fruitGrid {
     grid-template-columns: repeat(2, 1fr);
     gap: 8px;
   }
 
-  .fruit {
-    padding: 9px;
-  }
+  .fruit { padding: 9px; }
 
   .fruit img {
     width: 65px;
@@ -191,19 +173,11 @@ button {
     align-items: stretch;
   }
 
-  .settings input, .inventory-settings input {
-    max-width: 100%;
-  }
-
-  .tabs button {
-    padding: 12px 5px;
-  }
+  .tabs button { padding: 12px 5px; }
 }
 
 @media (max-width: 340px) {
-  #fruitGrid {
-    grid-template-columns: 1fr;
-  }
+  #fruitGrid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -216,7 +190,7 @@ button {
 <div class="settings">
   <label for="startDate">Fecha de inicio:</label>
   <input type="date" id="startDate">
-  <span id="daysPassed">Día 1</span>
+  <span id="daysPassed">Sin fecha</span>
 </div>
 
 <div class="tabs">
@@ -233,7 +207,7 @@ button {
     <strong id="uniqueCount">0</strong>
     Variedades
   </div>
-  <div class="stat" id="capacityStat">
+  <div class="stat">
     <strong id="capacityCount">0</strong>
     Espacios usados
   </div>
@@ -283,46 +257,42 @@ fruits.forEach(fruit => {
   if (inventory[fruit] === undefined) inventory[fruit] = 0;
 });
 
-const fruitGrid = document.getElementById("fruitGrid");
-const searchInput = document.getElementById("searchInput");
-const historyTab = document.getElementById("historyTab");
-const inventoryTab = document.getElementById("inventoryTab");
-const inventorySettings = document.getElementById("inventorySettings");
+const $ = id => document.getElementById(id);
 
-const startDateInput = document.getElementById("startDate");
-const limitEnabled = document.getElementById("limitEnabled");
-const capacityInput = document.getElementById("capacityInput");
-
-startDateInput.value = localStorage.getItem("bf_start_date") || "";
-limitEnabled.checked = localStorage.getItem("bf_limit_enabled") === "true";
-capacityInput.value = localStorage.getItem("bf_capacity") || 40;
+$("startDate").value = localStorage.getItem("bf_start_date") || "";
+$("limitEnabled").checked = localStorage.getItem("bf_limit_enabled") === "true";
+$("capacityInput").value = localStorage.getItem("bf_capacity") || 40;
 
 function save() {
   localStorage.setItem("bf_history", JSON.stringify(history));
   localStorage.setItem("bf_inventory", JSON.stringify(inventory));
 }
 
-function getData() {
-  return currentTab === "history" ? history : inventory;
-}
-
 function inventoryTotal() {
   return Object.values(inventory).reduce((sum, value) => sum + value, 0);
 }
 
+function getCapacity() {
+  return Math.max(1, Math.min(1000, Number($("capacityInput").value) || 1));
+}
+
 function updateFruit(name, amount) {
-  const data = getData();
-  const current = data[name] || 0;
+  const data = currentTab === "history" ? history : inventory;
+  const current = Number(data[name]) || 0;
 
-  if (amount > 0 && currentTab === "inventory" && limitEnabled.checked) {
-    const capacity = Math.max(1, Number(capacityInput.value) || 1);
+  // El límite solo afecta al inventario y únicamente al agregar.
+  if (currentTab === "inventory" && amount > 0 && $("limitEnabled").checked) {
+    const capacity = getCapacity();
+    const total = inventoryTotal();
 
-    if (inventoryTotal() >= capacity) {
-      alert("¡Inventario lleno! No puedes guardar más frutas.");
+    // Si ya está lleno, no permite agregar otra copia.
+    if (total >= capacity) {
+      $("limitMessage").textContent = "Inventario lleno";
       return;
     }
   }
 
+  // No permite cantidades negativas.
   data[name] = Math.max(0, current + amount);
 
   save();
@@ -331,11 +301,11 @@ function updateFruit(name, amount) {
 
 function getImageCandidates(name) {
   const specialImages = {
-    "Creation": ["Creation_Fruit.png"],
-    "Lightning": ["Lightning_Fruit.png", "Rumble_Fruit.png"],
-    "Pain": ["Pain_Fruit.png", "Paw_Fruit.png"],
-    "Magnet": ["Magnet_Fruit.png"],
-    "Dragon": [
+    Creation: ["Creation_Fruit.png"],
+    Lightning: ["Lightning_Fruit.png", "Rumble_Fruit.png"],
+    Pain: ["Pain_Fruit.png", "Paw_Fruit.png"],
+    Magnet: ["Magnet_Fruit.png"],
+    Dragon: [
       "Dragon_East_Fruit.png",
       "Dragon_(East)_Fruit.png",
       "Dragon_East.png",
@@ -353,10 +323,10 @@ function getImageCandidates(name) {
 }
 
 function updateDays() {
-  const start = startDateInput.value;
+  const start = $("startDate").value;
 
   if (!start) {
-    document.getElementById("daysPassed").textContent = "Sin fecha";
+    $("daysPassed").textContent = "Sin fecha";
     return;
   }
 
@@ -366,38 +336,41 @@ function updateDays() {
 
   const difference = Math.floor((today - startDate) / 86400000) + 1;
 
-  document.getElementById("daysPassed").textContent =
+  $("daysPassed").textContent =
     difference > 0 ? "Día " + difference : "Fecha futura";
 }
 
 function updateLimitDisplay() {
   const total = inventoryTotal();
-  const capacity = Math.max(1, Number(capacityInput.value) || 1);
+  const capacity = getCapacity();
 
-  document.getElementById("capacityCount").textContent =
-    limitEnabled.checked ? total + "/" + capacity : total;
+  $("capacityCount").textContent =
+    $("limitEnabled").checked ? total + "/" + capacity : total;
 
-  document.getElementById("limitMessage").textContent =
-    limitEnabled.checked
-      ? (total >= capacity ? "Inventario lleno" : "Espacios disponibles: " + (capacity - total))
-      : "Límite desactivado";
+  if (!$("limitEnabled").checked) {
+    $("limitMessage").textContent = "Límite desactivado";
+  } else if (total >= capacity) {
+    $("limitMessage").textContent = "Inventario lleno";
+  } else {
+    $("limitMessage").textContent =
+      "Espacios disponibles: " + (capacity - total);
+  }
 }
 
 function render() {
-  fruitGrid.innerHTML = "";
+  $("fruitGrid").innerHTML = "";
 
-  const data = getData();
-  const search = searchInput.value.toLowerCase();
+  const data = currentTab === "history" ? history : inventory;
+  const search = $("searchInput").value.toLowerCase();
 
   fruits.forEach(name => {
     if (!name.toLowerCase().includes(search)) return;
 
-    const count = data[name] || 0;
+    const count = Number(data[name]) || 0;
 
     const card = document.createElement("div");
     card.className = "fruit";
 
-    // Verde solo si la fruta está guardada en el inventario.
     if (currentTab === "inventory" && count > 0) {
       card.classList.add("occupied");
     }
@@ -437,22 +410,16 @@ function render() {
     plus.textContent = "+";
     plus.onclick = () => updateFruit(name, 1);
 
-    controls.appendChild(minus);
-    controls.appendChild(plus);
-
-    card.appendChild(img);
-    card.appendChild(fruitName);
-    card.appendChild(countDisplay);
-    card.appendChild(controls);
-
-    fruitGrid.appendChild(card);
+    controls.append(minus, plus);
+    card.append(img, fruitName, countDisplay, controls);
+    $("fruitGrid").appendChild(card);
   });
 
   const total = Object.values(data).reduce((sum, value) => sum + value, 0);
   const unique = Object.values(data).filter(value => value > 0).length;
 
-  document.getElementById("totalCount").textContent = total;
-  document.getElementById("uniqueCount").textContent = unique;
+  $("totalCount").textContent = total;
+  $("uniqueCount").textContent = unique;
 
   updateLimitDisplay();
   updateDays();
@@ -461,49 +428,45 @@ function render() {
 function changeTab(tab) {
   currentTab = tab;
 
-  historyTab.classList.toggle("active", tab === "history");
-  inventoryTab.classList.toggle("active", tab === "inventory");
-
-  inventorySettings.classList.toggle("hidden", tab !== "inventory");
+  $("historyTab").classList.toggle("active", tab === "history");
+  $("inventoryTab").classList.toggle("active", tab === "inventory");
+  $("inventorySettings").classList.toggle("hidden", tab !== "inventory");
 
   render();
 }
 
-historyTab.onclick = () => changeTab("history");
-inventoryTab.onclick = () => changeTab("inventory");
+$("historyTab").onclick = () => changeTab("history");
+$("inventoryTab").onclick = () => changeTab("inventory");
 
-searchInput.addEventListener("input", render);
+$("searchInput").addEventListener("input", render);
 
-startDateInput.addEventListener("change", () => {
-  localStorage.setItem("bf_start_date", startDateInput.value);
+$("startDate").addEventListener("change", () => {
+  localStorage.setItem("bf_start_date", $("startDate").value);
   updateDays();
 });
 
-limitEnabled.addEventListener("change", () => {
-  localStorage.setItem("bf_limit_enabled", limitEnabled.checked);
-  updateLimitDisplay();
+$("limitEnabled").addEventListener("change", () => {
+  localStorage.setItem("bf_limit_enabled", $("limitEnabled").checked);
+  render();
 });
 
-capacityInput.addEventListener("change", () => {
-  let value = Math.max(1, Math.min(1000, Number(capacityInput.value) || 1));
-  capacityInput.value = value;
-
+$("capacityInput").addEventListener("change", () => {
+  const value = getCapacity();
+  $("capacityInput").value = value;
   localStorage.setItem("bf_capacity", value);
-  updateLimitDisplay();
+  render();
 });
 
-document.getElementById("resetButton").onclick = () => {
+$("resetButton").onclick = () => {
   const message = currentTab === "history"
     ? "¿Seguro que quieres reiniciar todo el historial de gacha?"
     : "¿Seguro que quieres vaciar tu inventario?";
 
   if (!confirm(message)) return;
 
-  if (currentTab === "history") {
-    fruits.forEach(name => history[name] = 0);
-  } else {
-    fruits.forEach(name => inventory[name] = 0);
-  }
+  const data = currentTab === "history" ? history : inventory;
+
+  fruits.forEach(name => data[name] = 0);
 
   save();
   render();
