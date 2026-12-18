@@ -2,315 +2,365 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blox Fruits Tracker</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blox Fruits Tracker</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            background: #151923;
-            color: white;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 25px 15px;
-        }
+body {
+    background: #151923;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 25px 15px;
+}
 
-        .contenedor {
-            max-width: 650px;
-            margin: auto;
-        }
+.contenedor {
+    max-width: 650px;
+    margin: auto;
+}
 
-        h1 {
-            color: #ffcc55;
-            text-align: center;
-        }
+h1 {
+    color: #ffcc55;
+    text-align: center;
+}
 
-        .subtitulo {
-            text-align: center;
-            color: #aab2c0;
-        }
+.subtitulo {
+    text-align: center;
+    color: #aab2c0;
+}
 
-        .estadisticas {
-            background: #252d3d;
-            padding: 20px;
-            border-radius: 15px;
-            text-align: center;
-            margin: 25px 0;
-        }
+.estadisticas {
+    background: #252d3d;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    margin: 25px 0;
+}
 
-        .estadisticas h2 {
-            color: #ffcc55;
-            font-size: 35px;
-            margin: 5px;
-        }
+.estadisticas h2 {
+    color: #ffcc55;
+    font-size: 35px;
+    margin: 5px;
+}
 
-        .buscador {
-            width: 100%;
-            padding: 13px;
-            border-radius: 10px;
-            border: 1px solid #414b60;
-            background: #252d3d;
-            color: white;
-            margin-bottom: 15px;
-            font-size: 16px;
-        }
+.buscador {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid #414b60;
+    background: #252d3d;
+    color: white;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
 
-        .fruta {
-            background: #252d3d;
-            padding: 13px 15px;
-            margin: 9px 0;
-            border-radius: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-        }
+.fruta {
+    background: #252d3d;
+    padding: 12px;
+    margin: 9px 0;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
 
-        .nombre {
-            font-weight: bold;
-        }
+.info-fruta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
 
-        .controles {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+.imagen-fruta {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
 
-        button {
-            background: #ffcc55;
-            color: #151923;
-            border: none;
-            padding: 8px 13px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 17px;
-            font-weight: bold;
-        }
+.nombre {
+    font-weight: bold;
+}
 
-        button:hover {
-            background: #ffe19a;
-        }
+.controles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
 
-        .cantidad {
-            font-size: 19px;
-            min-width: 25px;
-            text-align: center;
-        }
+button {
+    background: #ffcc55;
+    color: #151923;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: bold;
+}
 
-        .progreso {
-            color: #aab2c0;
-            text-align: center;
-            margin-top: 15px;
-        }
+button:hover {
+    background: #ffe19a;
+}
 
-        .acciones {
-            display: flex;
-            justify-content: center;
-            margin-top: 20px;
-        }
+.cantidad {
+    font-size: 19px;
+    min-width: 25px;
+    text-align: center;
+}
 
-        .borrar {
-            background: #d9534f;
-            color: white;
-        }
-    </style>
+.progreso {
+    color: #aab2c0;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.acciones {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.borrar {
+    background: #d9534f;
+    color: white;
+}
+</style>
 </head>
 
 <body>
 
 <div class="contenedor">
 
-    <h1>🍈 Blox Fruits Tracker</h1>
-    <p class="subtitulo">
-        Mi registro personal de frutas del Gacha
-    </p>
+<h1>🍈 Blox Fruits Tracker</h1>
+<p class="subtitulo">Mi registro personal de frutas</p>
 
-    <div class="estadisticas">
-        <p>FRUTAS CONSEGUIDAS</p>
-        <h2 id="total">0</h2>
-        <p id="diferentes">0 de 42 frutas diferentes</p>
-    </div>
+<div class="estadisticas">
+    <p>FRUTAS CONSEGUIDAS</p>
+    <h2 id="total">0</h2>
+    <p id="diferentes">0 de 42 frutas diferentes</p>
+</div>
 
-    <input
-        class="buscador"
-        type="text"
-        id="buscador"
-        placeholder="Buscar fruta..."
-        oninput="mostrarFrutas()"
-    >
+<input
+    class="buscador"
+    type="text"
+    id="buscador"
+    placeholder="Buscar fruta..."
+    oninput="mostrarFrutas()"
+>
 
-    <div id="lista"></div>
+<div id="lista"></div>
 
-    <p class="progreso" id="progreso">
-        0% completado
-    </p>
+<p class="progreso" id="progreso">0% completado</p>
 
-    <div class="acciones">
-        <button class="borrar" onclick="reiniciar()">
-            Reiniciar contador
-        </button>
-    </div>
+<div class="acciones">
+    <button class="borrar" onclick="reiniciar()">
+        Reiniciar contador
+    </button>
+</div>
 
 </div>
 
 <script>
 
-    // ORDEN ORIGINAL DEL DEALER
+// LISTA DE FRUTAS
 
-    const frutas = [
-        "Rocket",
-        "Spin",
-        "Blade",
-        "Spring",
-        "Bomb",
-        "Smoke",
-        "Spike",
-        "Flame",
-        "Ice",
-        "Sand",
-        "Dark",
-        "Eagle",
-        "Diamond",
-        "Light",
-        "Rubber",
-        "Ghost",
-        "Magma",
-        "Quake",
-        "Buddha",
-        "Love",
-        "Creation",
-        "Spider",
-        "Sound",
-        "Phoenix",
-        "Portal",
-        "Lightning",
-        "Pain",
-        "Blizzard",
-        "Gravity",
-        "T-Rex",
-        "Mammoth",
-        "Dough",
-        "Shadow",
-        "Venom",
-        "Gas",
-        "Spirit",
-        "Yeti",
-        "Tiger",
-        "Magnet",
-        "Kitsune",
-        "Control",
-        "Dragon"
-    ];
+const frutas = [
+    "Rocket", "Spin", "Blade", "Spring",
+    "Bomb", "Smoke", "Spike", "Flame",
+    "Ice", "Sand", "Dark", "Eagle",
+    "Diamond", "Light", "Rubber", "Ghost",
+    "Magma", "Quake", "Buddha", "Love",
+    "Creation", "Spider", "Sound", "Phoenix",
+    "Portal", "Lightning", "Pain", "Blizzard",
+    "Gravity", "T-Rex", "Mammoth", "Dough",
+    "Shadow", "Venom", "Gas", "Spirit",
+    "Yeti", "Tiger", "Magnet", "Kitsune",
+    "Control", "Dragon"
+];
 
-    // CARGAR DATOS GUARDADOS
+// IMAGENES DE LAS FRUTAS
 
-    let cantidades = JSON.parse(
-        localStorage.getItem("frutas")
-    ) || {};
+const imagenes = {
+    "Rocket": "Rocket",
+    "Spin": "Spin",
+    "Blade": "Blade",
+    "Spring": "Spring",
+    "Bomb": "Bomb",
+    "Smoke": "Smoke",
+    "Spike": "Spike",
+    "Flame": "Flame",
+    "Ice": "Ice",
+    "Sand": "Sand",
+    "Dark": "Dark",
+    "Eagle": "Eagle",
+    "Diamond": "Diamond",
+    "Light": "Light",
+    "Rubber": "Rubber",
+    "Ghost": "Ghost",
+    "Magma": "Magma",
+    "Quake": "Quake",
+    "Buddha": "Buddha",
+    "Love": "Love",
+    "Creation": "Creation",
+    "Spider": "Spider",
+    "Sound": "Sound",
+    "Phoenix": "Phoenix",
+    "Portal": "Portal",
+    "Lightning": "Lightning",
+    "Pain": "Pain",
+    "Blizzard": "Blizzard",
+    "Gravity": "Gravity",
+    "T-Rex": "T-Rex",
+    "Mammoth": "Mammoth",
+    "Dough": "Dough",
+    "Shadow": "Shadow",
+    "Venom": "Venom",
+    "Gas": "Gas",
+    "Spirit": "Spirit",
+    "Yeti": "Yeti",
+    "Tiger": "Tiger",
+    "Magnet": "Magnet",
+    "Kitsune": "Kitsune",
+    "Control": "Control",
+    "Dragon": "Dragon"
+};
 
-    // COMPATIBILIDAD CON LOS NOMBRES ANTERIORES
+// GUARDAR DATOS
 
-    if (cantidades.Rumble) {
-        cantidades.Lightning =
-            (cantidades.Lightning || 0) + cantidades.Rumble;
-        delete cantidades.Rumble;
+let cantidades = JSON.parse(
+    localStorage.getItem("frutas")
+) || {};
+
+// ACTUALIZAR NOMBRES ANTIGUOS
+
+const cambios = {
+    "Rumble": "Lightning",
+    "Leopard": "Tiger",
+    "Paw": "Pain",
+    "Barrier": "Creation"
+};
+
+for (const [antiguo, nuevo] of Object.entries(cambios)) {
+    if (cantidades[antiguo]) {
+        cantidades[nuevo] =
+            (cantidades[nuevo] || 0) + cantidades[antiguo];
+
+        delete cantidades[antiguo];
     }
+}
 
-    if (cantidades.Leopard) {
-        cantidades.Tiger =
-            (cantidades.Tiger || 0) + cantidades.Leopard;
-        delete cantidades.Leopard;
-    }
+function guardar() {
+    localStorage.setItem(
+        "frutas",
+        JSON.stringify(cantidades)
+    );
+}
 
-    function guardar() {
-        localStorage.setItem(
-            "frutas",
-            JSON.stringify(cantidades)
-        );
-    }
+function cambiar(fruta, numero) {
+    cantidades[fruta] = Math.max(
+        0,
+        (cantidades[fruta] || 0) + numero
+    );
 
-    function cambiar(fruta, numero) {
-        cantidades[fruta] = Math.max(
-            0,
-            (cantidades[fruta] || 0) + numero
-        );
+    guardar();
+    mostrarFrutas();
+}
 
+function mostrarFrutas() {
+
+    const lista = document.getElementById("lista");
+
+    const busqueda = document
+        .getElementById("buscador")
+        .value.toLowerCase();
+
+    lista.innerHTML = "";
+
+    let total = 0;
+    let diferentes = 0;
+
+    frutas.forEach(fruta => {
+
+        const cantidad = cantidades[fruta] || 0;
+
+        total += cantidad;
+
+        if (cantidad > 0) {
+            diferentes++;
+        }
+
+        if (!fruta.toLowerCase().includes(busqueda)) {
+            return;
+        }
+
+        const nombreImagen = imagenes[fruta];
+
+        const urlImagen =
+            "https://raw.githubusercontent.com/blackxscripts/blox-fruits/main/" +
+            nombreImagen + "_Fruit.png";
+
+        lista.innerHTML += `
+            <div class="fruta">
+
+                <div class="info-fruta">
+
+                    <img
+                        class="imagen-fruta"
+                        src="${urlImagen}"
+                        alt="${fruta}"
+                        loading="lazy"
+                        onerror="this.style.display='none'"
+                    >
+
+                    <span class="nombre">${fruta}</span>
+
+                </div>
+
+                <div class="controles">
+
+                    <button onclick="cambiar('${fruta}', -1)">
+                        −
+                    </button>
+
+                    <span class="cantidad">${cantidad}</span>
+
+                    <button onclick="cambiar('${fruta}', 1)">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+    });
+
+    document.getElementById("total").textContent = total;
+
+    document.getElementById("diferentes").textContent =
+        `${diferentes} de 42 frutas diferentes`;
+
+    document.getElementById("progreso").textContent =
+        `${Math.round(diferentes / 42 * 100)}% completado`;
+}
+
+function reiniciar() {
+
+    if (confirm("¿Seguro que quieres borrar todos los registros?")) {
+        cantidades = {};
         guardar();
         mostrarFrutas();
     }
+}
 
-    function mostrarFrutas() {
-
-        const lista = document.getElementById("lista");
-        const busqueda = document
-            .getElementById("buscador")
-            .value.toLowerCase();
-
-        lista.innerHTML = "";
-
-        let total = 0;
-        let diferentes = 0;
-
-        frutas.forEach(fruta => {
-
-            const cantidad = cantidades[fruta] || 0;
-
-            total += cantidad;
-
-            if (cantidad > 0) {
-                diferentes++;
-            }
-
-            if (!fruta.toLowerCase().includes(busqueda)) {
-                return;
-            }
-
-            lista.innerHTML += `
-                <div class="fruta">
-                    <span class="nombre">${fruta}</span>
-
-                    <div class="controles">
-
-                        <button onclick="cambiar('${fruta}', -1)">
-                            −
-                        </button>
-
-                        <span class="cantidad">
-                            ${cantidad}
-                        </span>
-
-                        <button onclick="cambiar('${fruta}', 1)">
-                            +
-                        </button>
-
-                    </div>
-                </div>
-            `;
-        });
-
-        document.getElementById("total").textContent = total;
-
-        document.getElementById("diferentes").textContent =
-            `${diferentes} de 42 frutas diferentes`;
-
-        document.getElementById("progreso").textContent =
-            `${Math.round(diferentes / 42 * 100)}% completado`;
-    }
-
-    function reiniciar() {
-
-        if (confirm("¿Seguro que quieres borrar todos los registros?")) {
-            cantidades = {};
-            guardar();
-            mostrarFrutas();
-        }
-    }
-
-    mostrarFrutas();
+guardar();
+mostrarFrutas();
 
 </script>
 
