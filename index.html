@@ -7,7 +7,9 @@
 <title>Blox Fruits Tracker</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -22,7 +24,10 @@ header {
   margin-bottom: 25px;
 }
 
-h1 { color: #ffd166; }
+h1 {
+  color: #ffd166;
+  font-size: 30px;
+}
 
 .tabs {
   display: flex;
@@ -63,6 +68,7 @@ button {
   padding: 12px 18px;
   border-radius: 10px;
   text-align: center;
+  min-width: 115px;
 }
 
 .stat strong {
@@ -81,6 +87,7 @@ input {
   border: 1px solid #414b63;
   background: #202638;
   color: white;
+  font-size: 16px;
 }
 
 .grid {
@@ -99,12 +106,14 @@ input {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
 }
 
 .fruit img {
   width: 58px;
   height: 58px;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 .fruit-info {
@@ -115,6 +124,7 @@ input {
 .fruit-name {
   font-weight: bold;
   margin-bottom: 5px;
+  overflow-wrap: anywhere;
 }
 
 .count {
@@ -124,11 +134,13 @@ input {
 
 .controls {
   display: flex;
-  gap: 5px;
+  gap: 7px;
   margin-top: 7px;
 }
 
 .controls button {
+  min-width: 38px;
+  min-height: 34px;
   padding: 5px 11px;
   background: #39445d;
   color: white;
@@ -153,6 +165,120 @@ input {
   text-align: center;
   color: #aab2c5;
   padding: 30px;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+@media (max-width: 600px) {
+
+  body {
+    padding: 12px;
+  }
+
+  header {
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  header p {
+    font-size: 14px;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .tab {
+    padding: 12px 5px;
+    font-size: 13px;
+  }
+
+  .stats {
+    gap: 8px;
+  }
+
+  .stat {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .stat strong {
+    font-size: 20px;
+  }
+
+  input {
+    max-width: none;
+    margin-bottom: 15px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .fruit {
+    padding: 9px;
+    gap: 7px;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .fruit img {
+    width: 65px;
+    height: 65px;
+  }
+
+  .fruit-info {
+    width: 100%;
+  }
+
+  .fruit-name {
+    font-size: 14px;
+  }
+
+  .count {
+    font-size: 12px;
+  }
+
+  .controls {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .controls button {
+    min-width: 42px;
+    min-height: 40px;
+    font-size: 18px;
+  }
+
+  .reset {
+    width: 100%;
+    max-width: 300px;
+    padding: 13px;
+  }
+}
+
+/* CELULARES MUY ESTRECHOS */
+@media (max-width: 340px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fruit {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .fruit img {
+    width: 58px;
+    height: 58px;
+  }
 }
 </style>
 </head>
@@ -257,33 +383,17 @@ function updateFruit(name, amount) {
   render();
 }
 
-// Nombres alternativos para encontrar imágenes
 function getImageCandidates(name) {
-
   const base =
     "https://raw.githubusercontent.com/blackxscripts/blox-fruits/main/";
 
   const normalName = name.replaceAll(" ", "_");
 
   const alternatives = {
-    "Creation": [
-      "Creation_Fruit.png"
-    ],
-
-    "Lightning": [
-      "Lightning_Fruit.png",
-      "Rumble_Fruit.png"
-    ],
-
-    "Pain": [
-      "Pain_Fruit.png",
-      "Paw_Fruit.png"
-    ],
-
-    "Magnet": [
-      "Magnet_Fruit.png"
-    ],
-
+    "Creation": ["Creation_Fruit.png"],
+    "Lightning": ["Lightning_Fruit.png", "Rumble_Fruit.png"],
+    "Pain": ["Pain_Fruit.png", "Paw_Fruit.png"],
+    "Magnet": ["Magnet_Fruit.png"],
     "Dragon": [
       "Dragon_East_Fruit.png",
       "Dragon_(East)_Fruit.png",
@@ -300,7 +410,6 @@ function getImageCandidates(name) {
 }
 
 function render() {
-
   const data = getData();
   const grid = document.getElementById("fruitGrid");
 
@@ -314,18 +423,13 @@ function render() {
   let different = 0;
 
   fruits.forEach(name => {
-
     const count = Number(data[name] || 0);
 
     total += count;
 
-    if (count > 0) {
-      different++;
-    }
+    if (count > 0) different++;
 
-    if (!name.toLowerCase().includes(search)) {
-      return;
-    }
+    if (!name.toLowerCase().includes(search)) return;
 
     const card = document.createElement("div");
     card.className = "fruit";
@@ -333,21 +437,20 @@ function render() {
     const img = document.createElement("img");
     img.alt = name;
 
-    // Prueba distintas direcciones si una imagen falla
-    const imageCandidates = getImageCandidates(name);
+    const candidates = getImageCandidates(name);
     let imageIndex = 0;
 
     img.onerror = function() {
       imageIndex++;
 
-      if (imageIndex < imageCandidates.length) {
-        img.src = imageCandidates[imageIndex];
+      if (imageIndex < candidates.length) {
+        img.src = candidates[imageIndex];
       } else {
         img.style.display = "none";
       }
     };
 
-    img.src = imageCandidates[0];
+    img.src = candidates[0];
 
     const info = document.createElement("div");
     info.className = "fruit-info";
@@ -374,10 +477,8 @@ function render() {
     plus.onclick = () => updateFruit(name, 1);
 
     controls.append(minus, plus);
-
     info.append(title, amount, controls);
     card.append(img, info);
-
     grid.append(card);
   });
 
@@ -391,7 +492,6 @@ function render() {
 }
 
 function resetCurrent() {
-
   const confirmReset = confirm(
     "¿Seguro que quieres borrar esta sección? Esta acción no se puede deshacer."
   );
