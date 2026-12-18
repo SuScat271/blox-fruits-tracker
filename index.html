@@ -208,8 +208,8 @@ button {
     Variedades
   </div>
   <div class="stat">
-    <strong id="capacityCount">0</strong>
-    Espacios usados
+    <strong id="capacityCount">0/40</strong>
+    Frutas guardadas / capacidad
   </div>
 </div>
 
@@ -263,37 +263,51 @@ $("startDate").value = localStorage.getItem("bf_start_date") || "";
 $("limitEnabled").checked = localStorage.getItem("bf_limit_enabled") === "true";
 $("capacityInput").value = localStorage.getItem("bf_capacity") || 40;
 
+// Cuenta las copias de todas las frutas del inventario.
+function inventoryTotal() {
+  return fruits.reduce((total, fruit) => {
+    return total + Math.max(0, Number(inventory[fruit]) || 0);
+  }, 0);
+}
+
+// Obtiene la capacidad configurada.
+function getCapacity() {
+  let capacity = Number($("capacityInput").value);
+
+  if (!Number.isFinite(capacity) || capacity < 1) {
+    capacity = 1;
+  }
+
+  return Math.min(1000, Math.floor(capacity));
+}
+
+// Guarda los datos.
 function save() {
   localStorage.setItem("bf_history", JSON.stringify(history));
   localStorage.setItem("bf_inventory", JSON.stringify(inventory));
 }
 
-function inventoryTotal() {
-  return Object.values(inventory).reduce((sum, value) => {
-    return sum + Math.max(0, Number(value) || 0);
-  }, 0);
-}
-
-function getCapacity() {
-  return Math.max(1, Math.min(1000, Number($("capacityInput").value) || 1));
-}
-
+// Añade o quita frutas.
 function updateFruit(name, amount) {
-  const isInventory = currentTab === "inventory";
-  const data = isInventory ? inventory : history;
-  const current = Math.max(0, Number(data[name]) || 0);
+  if (currentTab === "history") {
+    history[name] = Math.max(0, (Number(history[name]) || 0) + amount);
+  } else {
+    const current = Math.max(0, Number(inventory[name]) || 0);
 
-  if (isInventory && amount > 0 && $("limitEnabled").checked) {
-    const capacity = getCapacity();
-    const used = inventoryTotal();
+    // El límite solo se aplica cuando se intenta añadir.
+    if (amount > 0 && $("limitEnabled").checked) {
+      const used = inventoryTotal();
+      const capacity = getCapacity();
 
-    if (used + amount > capacity) {
-      $("limitMessage").textContent = "Inventario lleno";
-      return;
+      if (used + amount > capacity) {
+        alert("¡Inventario lleno! Libera un espacio primero.");
+        return;
+      }
     }
-  }
 
-  data[name] = Math.max(0, current + amount);
+    // Quitar siempre está permitido.
+    inventory[name] = Math.max(0, current + amount);
+  }
 
   save();
   render();
@@ -340,20 +354,21 @@ function updateDays() {
     difference > 0 ? "Día " + difference : "Fecha futura";
 }
 
+// Actualiza el contador y los espacios restantes.
 function updateLimitDisplay() {
-  const total = inventoryTotal();
+  const used = inventoryTotal();
   const capacity = getCapacity();
+  const remaining = Math.max(0, capacity - used);
 
-  $("capacityCount").textContent =
-    $("limitEnabled").checked ? total + "/" + capacity : total;
+  $("capacityCount").textContent = used + "/" + capacity;
 
   if (!$("limitEnabled").checked) {
     $("limitMessage").textContent = "Límite desactivado";
-  } else if (total >= capacity) {
+  } else if (remaining === 0) {
     $("limitMessage").textContent = "Inventario lleno";
   } else {
     $("limitMessage").textContent =
-      "Espacios disponibles: " + (capacity - total);
+      "Espacios disponibles: " + remaining;
   }
 }
 
@@ -479,4 +494,3 @@ render();
 </script>
 </body>
 </html>
-
