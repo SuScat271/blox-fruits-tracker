@@ -7,9 +7,7 @@
 <title>Blox Fruits Tracker</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -21,12 +19,17 @@ body {
 
 header {
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 20px;
 }
 
-h1 {
-  color: #ffd166;
-  font-size: 30px;
+h1 { color: #ffd166; }
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-weight: bold;
 }
 
 .tabs {
@@ -35,14 +38,6 @@ h1 {
   gap: 10px;
   margin-bottom: 20px;
   flex-wrap: wrap;
-}
-
-button {
-  cursor: pointer;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 15px;
-  font-weight: bold;
 }
 
 .tab {
@@ -77,17 +72,79 @@ button {
   font-size: 22px;
 }
 
-input {
+.settings {
+  max-width: 600px;
+  margin: 0 auto 20px;
+  padding: 15px;
+  background: #202638;
+  border: 1px solid #30394e;
+  border-radius: 12px;
+}
+
+.settings h3 {
+  margin-top: 0;
+  color: #ffd166;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.settings input[type="date"],
+.settings input[type="number"],
+#search {
+  padding: 11px;
+  border-radius: 8px;
+  border: 1px solid #414b63;
+  background: #10131c;
+  color: white;
+  font-size: 16px;
+}
+
+.settings input[type="number"] {
+  width: 85px;
+}
+
+.settings input[type="date"] {
+  max-width: 180px;
+  width: 100%;
+}
+
+.days {
+  color: #ffd166;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.limit-status {
+  margin-top: 12px;
+  padding: 10px;
+  background: #10131c;
+  border-radius: 8px;
+  text-align: center;
+  color: #ffd166;
+}
+
+.warning {
+  color: #ff8585;
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #ffd166;
+}
+
+#search {
   display: block;
   width: 100%;
   max-width: 450px;
   margin: 0 auto 20px;
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid #414b63;
-  background: #202638;
-  color: white;
-  font-size: 16px;
 }
 
 .grid {
@@ -146,13 +203,8 @@ input {
   color: white;
 }
 
-.controls button.add {
-  background: #247b52;
-}
-
-.controls button.remove {
-  background: #9b3b46;
-}
+.controls button.add { background: #247b52; }
+.controls button.remove { background: #9b3b46; }
 
 .reset {
   display: block;
@@ -167,24 +219,12 @@ input {
   padding: 30px;
 }
 
-/* ADAPTACIÓN PARA CELULARES */
+.hidden { display: none !important; }
+
 @media (max-width: 600px) {
+  body { padding: 12px; }
 
-  body {
-    padding: 12px;
-  }
-
-  header {
-    margin-bottom: 18px;
-  }
-
-  h1 {
-    font-size: 25px;
-  }
-
-  header p {
-    font-size: 14px;
-  }
+  h1 { font-size: 25px; }
 
   .tabs {
     display: grid;
@@ -197,9 +237,7 @@ input {
     font-size: 13px;
   }
 
-  .stats {
-    gap: 8px;
-  }
+  .stats { gap: 8px; }
 
   .stat {
     flex: 1;
@@ -208,13 +246,15 @@ input {
     font-size: 13px;
   }
 
-  .stat strong {
-    font-size: 20px;
+  .stat strong { font-size: 20px; }
+
+  .setting-row {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
-  input {
+  .settings input[type="date"] {
     max-width: none;
-    margin-bottom: 15px;
   }
 
   .grid {
@@ -234,17 +274,11 @@ input {
     height: 65px;
   }
 
-  .fruit-info {
-    width: 100%;
-  }
+  .fruit-info { width: 100%; }
 
-  .fruit-name {
-    font-size: 14px;
-  }
+  .fruit-name { font-size: 14px; }
 
-  .count {
-    font-size: 12px;
-  }
+  .count { font-size: 12px; }
 
   .controls {
     justify-content: center;
@@ -264,11 +298,8 @@ input {
   }
 }
 
-/* CELULARES MUY ESTRECHOS */
 @media (max-width: 340px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
+  .grid { grid-template-columns: 1fr; }
 
   .fruit {
     flex-direction: row;
@@ -290,12 +321,27 @@ input {
   <p>Tu almacén personal de frutas</p>
 </header>
 
+<div class="settings">
+  <h3>📅 Fecha de inicio</h3>
+
+  <div class="setting-row">
+    <label for="startDate">Comencé a registrar el:</label>
+    <input type="date" id="startDate">
+  </div>
+
+  <div class="days" id="daysCount">
+    Selecciona una fecha para comenzar.
+  </div>
+</div>
+
 <div class="tabs">
-  <button class="tab active" id="historyTab" onclick="changeTab('history')">
+  <button class="tab active" id="historyTab"
+    onclick="changeTab('history')">
     🎰 Historial de gacha
   </button>
 
-  <button class="tab" id="inventoryTab" onclick="changeTab('inventory')">
+  <button class="tab" id="inventoryTab"
+    onclick="changeTab('inventory')">
     🎒 Inventario actual
   </button>
 </div>
@@ -310,6 +356,22 @@ input {
     <strong id="different">0</strong>
     Variedades
   </div>
+</div>
+
+<div class="settings hidden" id="inventorySettings">
+  <h3>🎒 Límite de inventario</h3>
+
+  <div class="setting-row">
+    <label for="limitEnabled">Activar límite opcional</label>
+    <input type="checkbox" id="limitEnabled">
+  </div>
+
+  <div class="setting-row" id="capacityRow">
+    <label for="capacity">Espacios disponibles:</label>
+    <input type="number" id="capacity" min="1" max="1000" value="1">
+  </div>
+
+  <div class="limit-status" id="limitStatus"></div>
 </div>
 
 <input
@@ -344,6 +406,17 @@ let inventory = JSON.parse(localStorage.getItem("bf_inventory") || "{}");
 
 let currentTab = "history";
 
+const startDateInput = document.getElementById("startDate");
+const limitEnabled = document.getElementById("limitEnabled");
+const capacityInput = document.getElementById("capacity");
+
+startDateInput.value = localStorage.getItem("bf_start_date") || "";
+limitEnabled.checked =
+  localStorage.getItem("bf_limit_enabled") === "true";
+
+capacityInput.value =
+  localStorage.getItem("bf_capacity") || "1";
+
 function save() {
   localStorage.setItem("bf_history", JSON.stringify(history));
   localStorage.setItem("bf_inventory", JSON.stringify(inventory));
@@ -360,6 +433,10 @@ function changeTab(tab) {
     "active", tab === "inventory"
   );
 
+  document.getElementById("inventorySettings").classList.toggle(
+    "hidden", tab !== "inventory"
+  );
+
   render();
 }
 
@@ -367,10 +444,28 @@ function getData() {
   return currentTab === "history" ? history : inventory;
 }
 
+function inventoryTotal() {
+  return Object.values(inventory).reduce(
+    (sum, value) => sum + Number(value || 0), 0
+  );
+}
+
 function updateFruit(name, amount) {
   const data = getData();
 
   const current = Number(data[name] || 0);
+
+  // Comprobar el límite solo al añadir al inventario
+  if (
+    currentTab === "inventory" &&
+    amount > 0 &&
+    limitEnabled.checked &&
+    inventoryTotal() >= Number(capacityInput.value)
+  ) {
+    alert("¡Inventario lleno! No tienes espacios disponibles.");
+    return;
+  }
+
   const next = Math.max(0, current + amount);
 
   if (next === 0) {
@@ -407,6 +502,59 @@ function getImageCandidates(name) {
   ];
 
   return names.map(file => base + encodeURIComponent(file));
+}
+
+function updateDays() {
+  const value = startDateInput.value;
+  const output = document.getElementById("daysCount");
+
+  if (!value) {
+    output.textContent = "Selecciona una fecha para comenzar.";
+    return;
+  }
+
+  const start = new Date(value + "T00:00:00");
+  const today = new Date();
+
+  today.setHours(0, 0, 0, 0);
+
+  const difference = Math.floor(
+    (today - start) / 86400000
+  );
+
+  if (difference < 0) {
+    output.textContent = "La fecha todavía no ha llegado.";
+    return;
+  }
+
+  const days = difference + 1;
+
+  output.textContent =
+    "Llevas " + days + (days === 1 ? " día" : " días") + " registrando frutas.";
+}
+
+function updateLimitDisplay() {
+  const enabled = limitEnabled.checked;
+  const capacity = Math.max(1, Number(capacityInput.value) || 1);
+  const total = inventoryTotal();
+
+  const status = document.getElementById("limitStatus");
+
+  capacityInput.disabled = !enabled;
+
+  if (!enabled) {
+    status.textContent = "Límite desactivado.";
+    status.classList.remove("warning");
+    return;
+  }
+
+  status.textContent = total + " / " + capacity + " espacios ocupados.";
+
+  status.classList.toggle("warning", total >= capacity);
+
+  if (total >= capacity) {
+    status.textContent += " ¡Inventario lleno!";
+  }
 }
 
 function render() {
@@ -489,7 +637,35 @@ function render() {
 
   document.getElementById("total").textContent = total;
   document.getElementById("different").textContent = different;
+
+  updateLimitDisplay();
+  updateDays();
 }
+
+startDateInput.addEventListener("change", () => {
+  localStorage.setItem("bf_start_date", startDateInput.value);
+  updateDays();
+});
+
+limitEnabled.addEventListener("change", () => {
+  localStorage.setItem(
+    "bf_limit_enabled",
+    limitEnabled.checked
+  );
+  render();
+});
+
+capacityInput.addEventListener("change", () => {
+  let value = Math.floor(Number(capacityInput.value));
+
+  if (!Number.isFinite(value) || value < 1) value = 1;
+  if (value > 1000) value = 1000;
+
+  capacityInput.value = value;
+
+  localStorage.setItem("bf_capacity", value);
+  render();
+});
 
 function resetCurrent() {
   const confirmReset = confirm(
@@ -511,6 +687,5 @@ function resetCurrent() {
 render();
 
 </script>
-
 </body>
 </html>
