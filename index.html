@@ -269,7 +269,9 @@ function save() {
 }
 
 function inventoryTotal() {
-  return Object.values(inventory).reduce((sum, value) => sum + value, 0);
+  return Object.values(inventory).reduce((sum, value) => {
+    return sum + Math.max(0, Number(value) || 0);
+  }, 0);
 }
 
 function getCapacity() {
@@ -277,22 +279,20 @@ function getCapacity() {
 }
 
 function updateFruit(name, amount) {
-  const data = currentTab === "history" ? history : inventory;
-  const current = Number(data[name]) || 0;
+  const isInventory = currentTab === "inventory";
+  const data = isInventory ? inventory : history;
+  const current = Math.max(0, Number(data[name]) || 0);
 
-  // El límite solo afecta al inventario y únicamente al agregar.
-  if (currentTab === "inventory" && amount > 0 && $("limitEnabled").checked) {
+  if (isInventory && amount > 0 && $("limitEnabled").checked) {
     const capacity = getCapacity();
-    const total = inventoryTotal();
+    const used = inventoryTotal();
 
-    // Si ya está lleno, no permite agregar otra copia.
-    if (total >= capacity) {
+    if (used + amount > capacity) {
       $("limitMessage").textContent = "Inventario lleno";
       return;
     }
   }
 
-  // No permite cantidades negativas.
   data[name] = Math.max(0, current + amount);
 
   save();
@@ -366,7 +366,7 @@ function render() {
   fruits.forEach(name => {
     if (!name.toLowerCase().includes(search)) return;
 
-    const count = Number(data[name]) || 0;
+    const count = Math.max(0, Number(data[name]) || 0);
 
     const card = document.createElement("div");
     card.className = "fruit";
@@ -415,8 +415,11 @@ function render() {
     $("fruitGrid").appendChild(card);
   });
 
-  const total = Object.values(data).reduce((sum, value) => sum + value, 0);
-  const unique = Object.values(data).filter(value => value > 0).length;
+  const total = Object.values(data).reduce((sum, value) => {
+    return sum + Math.max(0, Number(value) || 0);
+  }, 0);
+
+  const unique = Object.values(data).filter(value => Number(value) > 0).length;
 
   $("totalCount").textContent = total;
   $("uniqueCount").textContent = unique;
@@ -476,3 +479,4 @@ render();
 </script>
 </body>
 </html>
+
