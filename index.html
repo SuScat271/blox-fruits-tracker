@@ -7,266 +7,179 @@
 <title>Blox Fruits Tracker</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   padding: 20px;
-  background: #10131c;
+  background: #10131b;
   color: white;
   font-family: Arial, sans-serif;
 }
 
-header {
-  text-align: center;
-  margin-bottom: 20px;
+.container {
+  max-width: 1100px;
+  margin: auto;
 }
 
-h1 { color: #ffd166; }
+h1 {
+  text-align: center;
+  color: #f5c542;
+}
+
+.settings, .stats, .tabs, .search-box, .inventory-settings {
+  background: #1c2230;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.settings, .inventory-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+input, button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+input {
+  background: #303849;
+  color: white;
+}
 
 button {
   cursor: pointer;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 15px;
   font-weight: bold;
 }
 
 .tabs {
   display: flex;
-  justify-content: center;
   gap: 10px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
 }
 
-.tab {
-  background: #292f40;
+.tabs button {
+  flex: 1;
+  background: #303849;
   color: white;
 }
 
-.tab.active {
-  background: #ffd166;
+.tabs button.active {
+  background: #f5c542;
   color: #171717;
 }
 
 .stats {
   display: flex;
-  justify-content: center;
-  gap: 12px;
+  justify-content: space-around;
   flex-wrap: wrap;
-  margin-bottom: 20px;
+  gap: 10px;
+  text-align: center;
 }
 
 .stat {
-  background: #202638;
-  padding: 12px 18px;
-  border-radius: 10px;
-  text-align: center;
-  min-width: 115px;
+  min-width: 100px;
 }
 
 .stat strong {
   display: block;
-  color: #ffd166;
   font-size: 22px;
+  color: #f5c542;
 }
 
-.settings {
-  max-width: 600px;
-  margin: 0 auto 20px;
-  padding: 15px;
-  background: #202638;
-  border: 1px solid #30394e;
-  border-radius: 12px;
-}
-
-.settings h3 {
-  margin-top: 0;
-  color: #ffd166;
-}
-
-.setting-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 12px 0;
-}
-
-.settings input[type="date"],
-.settings input[type="number"],
-#search {
-  padding: 11px;
-  border-radius: 8px;
-  border: 1px solid #414b63;
-  background: #10131c;
-  color: white;
-  font-size: 16px;
-}
-
-.settings input[type="number"] {
-  width: 85px;
-}
-
-.settings input[type="date"] {
-  max-width: 180px;
+.search-box input {
   width: 100%;
 }
 
-.days {
-  color: #ffd166;
-  font-weight: bold;
-  margin-top: 10px;
-}
-
-.limit-status {
-  margin-top: 12px;
-  padding: 10px;
-  background: #10131c;
-  border-radius: 8px;
-  text-align: center;
-  color: #ffd166;
-}
-
-.warning {
-  color: #ff8585;
-}
-
-input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
-  accent-color: #ffd166;
-}
-
-#search {
-  display: block;
-  width: 100%;
-  max-width: 450px;
-  margin: 0 auto 20px;
-}
-
-.grid {
+#fruitGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
-  max-width: 1100px;
-  margin: auto;
 }
 
 .fruit {
-  background: #202638;
-  border: 1px solid #30394e;
+  background: #1c2230;
+  border: 1px solid #303849;
   border-radius: 12px;
   padding: 12px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
+  text-align: center;
+  transition: background 0.2s, border 0.2s;
+}
+
+/* Frutas que están guardadas en el inventario */
+.fruit.occupied {
+  background: #174b35;
+  border: 1px solid #2eaa70;
+  box-shadow: 0 0 8px rgba(46, 170, 112, 0.2);
 }
 
 .fruit img {
-  width: 58px;
-  height: 58px;
+  width: 75px;
+  height: 75px;
   object-fit: contain;
-  flex-shrink: 0;
-}
-
-.fruit-info {
-  flex: 1;
-  min-width: 0;
+  margin-bottom: 5px;
 }
 
 .fruit-name {
   font-weight: bold;
-  margin-bottom: 5px;
-  overflow-wrap: anywhere;
+  margin-bottom: 8px;
 }
 
 .count {
-  color: #ffd166;
-  font-size: 14px;
+  font-size: 20px;
+  margin: 8px 0;
 }
 
 .controls {
   display: flex;
-  gap: 7px;
-  margin-top: 7px;
+  justify-content: center;
+  gap: 10px;
 }
 
 .controls button {
-  min-width: 38px;
-  min-height: 34px;
-  padding: 5px 11px;
-  background: #39445d;
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
+  background: #303849;
   color: white;
 }
 
-.controls button.add { background: #247b52; }
-.controls button.remove { background: #9b3b46; }
+.controls button:first-child {
+  background: #247c50;
+}
 
-.reset {
-  display: block;
-  margin: 25px auto;
-  background: #9b3b46;
+.controls button:last-child {
+  background: #9c3434;
+}
+
+#resetButton {
+  background: #9c3434;
   color: white;
+  margin-top: 15px;
 }
 
-.empty {
-  text-align: center;
-  color: #aab2c5;
-  padding: 30px;
+.hidden {
+  display: none !important;
 }
 
-.hidden { display: none !important; }
-
-@media (max-width: 600px) {
-  body { padding: 12px; }
-
-  h1 { font-size: 25px; }
-
-  .tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 7px;
-  }
-
-  .tab {
-    padding: 12px 5px;
-    font-size: 13px;
-  }
-
-  .stats { gap: 8px; }
-
-  .stat {
-    flex: 1;
-    min-width: 0;
+@media (max-width: 700px) {
+  body {
     padding: 10px;
-    font-size: 13px;
   }
 
-  .stat strong { font-size: 20px; }
-
-  .setting-row {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .settings input[type="date"] {
-    max-width: none;
-  }
-
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  #fruitGrid {
+    grid-template-columns: repeat(2, 1fr);
     gap: 8px;
   }
 
   .fruit {
     padding: 9px;
-    gap: 7px;
-    flex-direction: column;
-    text-align: center;
   }
 
   .fruit img {
@@ -274,121 +187,81 @@ input[type="checkbox"] {
     height: 65px;
   }
 
-  .fruit-info { width: 100%; }
-
-  .fruit-name { font-size: 14px; }
-
-  .count { font-size: 12px; }
-
-  .controls {
-    justify-content: center;
-    gap: 10px;
+  .settings, .inventory-settings {
+    align-items: stretch;
   }
 
-  .controls button {
-    min-width: 42px;
-    min-height: 40px;
-    font-size: 18px;
+  .settings input, .inventory-settings input {
+    max-width: 100%;
   }
 
-  .reset {
-    width: 100%;
-    max-width: 300px;
-    padding: 13px;
+  .tabs button {
+    padding: 12px 5px;
   }
 }
 
 @media (max-width: 340px) {
-  .grid { grid-template-columns: 1fr; }
-
-  .fruit {
-    flex-direction: row;
-    text-align: left;
-  }
-
-  .fruit img {
-    width: 58px;
-    height: 58px;
+  #fruitGrid {
+    grid-template-columns: 1fr;
   }
 }
 </style>
 </head>
 
 <body>
+<div class="container">
 
-<header>
-  <h1>🍈 Blox Fruits Tracker</h1>
-  <p>Tu almacén personal de frutas</p>
-</header>
+<h1>🍈 Blox Fruits Tracker</h1>
 
 <div class="settings">
-  <h3>📅 Fecha de inicio</h3>
-
-  <div class="setting-row">
-    <label for="startDate">Comencé a registrar el:</label>
-    <input type="date" id="startDate">
-  </div>
-
-  <div class="days" id="daysCount">
-    Selecciona una fecha para comenzar.
-  </div>
+  <label for="startDate">Fecha de inicio:</label>
+  <input type="date" id="startDate">
+  <span id="daysPassed">Día 1</span>
 </div>
 
 <div class="tabs">
-  <button class="tab active" id="historyTab"
-    onclick="changeTab('history')">
-    🎰 Historial de gacha
-  </button>
-
-  <button class="tab" id="inventoryTab"
-    onclick="changeTab('inventory')">
-    🎒 Inventario actual
-  </button>
+  <button id="historyTab" class="active">Historial de gacha</button>
+  <button id="inventoryTab">Inventario</button>
 </div>
 
 <div class="stats">
   <div class="stat">
-    <strong id="total">0</strong>
-    Frutas totales
+    <strong id="totalCount">0</strong>
+    Total de frutas
   </div>
-
   <div class="stat">
-    <strong id="different">0</strong>
+    <strong id="uniqueCount">0</strong>
     Variedades
   </div>
+  <div class="stat" id="capacityStat">
+    <strong id="capacityCount">0</strong>
+    Espacios usados
+  </div>
 </div>
 
-<div class="settings hidden" id="inventorySettings">
-  <h3>🎒 Límite de inventario</h3>
-
-  <div class="setting-row">
-    <label for="limitEnabled">Activar límite opcional</label>
+<div class="inventory-settings hidden" id="inventorySettings">
+  <label>
     <input type="checkbox" id="limitEnabled">
-  </div>
+    Activar límite de inventario
+  </label>
 
-  <div class="setting-row" id="capacityRow">
-    <label for="capacity">Espacios disponibles:</label>
-    <input type="number" id="capacity" min="1" max="1000" value="1">
-  </div>
+  <label for="capacityInput">Capacidad:</label>
+  <input type="number" id="capacityInput" min="1" max="1000" value="40" style="width:85px">
 
-  <div class="limit-status" id="limitStatus"></div>
+  <span id="limitMessage"></span>
 </div>
 
-<input
-  type="text"
-  id="search"
-  placeholder="Buscar fruta..."
-  oninput="render()"
->
+<div class="search-box">
+  <input type="text" id="searchInput" placeholder="Buscar fruta...">
+</div>
 
-<div id="fruitGrid" class="grid"></div>
+<div id="fruitGrid"></div>
 
-<button class="reset" onclick="resetCurrent()">
-  Reiniciar esta sección
-</button>
+<button id="resetButton">Reiniciar esta pestaña</button>
+
+</div>
 
 <script>
-
 const fruits = [
   "Rocket", "Spin", "Blade", "Spring", "Bomb",
   "Smoke", "Spike", "Flame", "Ice", "Sand",
@@ -401,43 +274,32 @@ const fruits = [
   "Control", "Dragon"
 ];
 
-let history = JSON.parse(localStorage.getItem("bf_history") || "{}");
-let inventory = JSON.parse(localStorage.getItem("bf_inventory") || "{}");
-
+let history = JSON.parse(localStorage.getItem("bf_history")) || {};
+let inventory = JSON.parse(localStorage.getItem("bf_inventory")) || {};
 let currentTab = "history";
+
+fruits.forEach(fruit => {
+  if (history[fruit] === undefined) history[fruit] = 0;
+  if (inventory[fruit] === undefined) inventory[fruit] = 0;
+});
+
+const fruitGrid = document.getElementById("fruitGrid");
+const searchInput = document.getElementById("searchInput");
+const historyTab = document.getElementById("historyTab");
+const inventoryTab = document.getElementById("inventoryTab");
+const inventorySettings = document.getElementById("inventorySettings");
 
 const startDateInput = document.getElementById("startDate");
 const limitEnabled = document.getElementById("limitEnabled");
-const capacityInput = document.getElementById("capacity");
+const capacityInput = document.getElementById("capacityInput");
 
 startDateInput.value = localStorage.getItem("bf_start_date") || "";
-limitEnabled.checked =
-  localStorage.getItem("bf_limit_enabled") === "true";
-
-capacityInput.value =
-  localStorage.getItem("bf_capacity") || "1";
+limitEnabled.checked = localStorage.getItem("bf_limit_enabled") === "true";
+capacityInput.value = localStorage.getItem("bf_capacity") || 40;
 
 function save() {
   localStorage.setItem("bf_history", JSON.stringify(history));
   localStorage.setItem("bf_inventory", JSON.stringify(inventory));
-}
-
-function changeTab(tab) {
-  currentTab = tab;
-
-  document.getElementById("historyTab").classList.toggle(
-    "active", tab === "history"
-  );
-
-  document.getElementById("inventoryTab").classList.toggle(
-    "active", tab === "inventory"
-  );
-
-  document.getElementById("inventorySettings").classList.toggle(
-    "hidden", tab !== "inventory"
-  );
-
-  render();
 }
 
 function getData() {
@@ -445,46 +307,30 @@ function getData() {
 }
 
 function inventoryTotal() {
-  return Object.values(inventory).reduce(
-    (sum, value) => sum + Number(value || 0), 0
-  );
+  return Object.values(inventory).reduce((sum, value) => sum + value, 0);
 }
 
 function updateFruit(name, amount) {
   const data = getData();
+  const current = data[name] || 0;
 
-  const current = Number(data[name] || 0);
+  if (amount > 0 && currentTab === "inventory" && limitEnabled.checked) {
+    const capacity = Math.max(1, Number(capacityInput.value) || 1);
 
-  // Comprobar el límite solo al añadir al inventario
-  if (
-    currentTab === "inventory" &&
-    amount > 0 &&
-    limitEnabled.checked &&
-    inventoryTotal() >= Number(capacityInput.value)
-  ) {
-    alert("¡Inventario lleno! No tienes espacios disponibles.");
-    return;
+    if (inventoryTotal() >= capacity) {
+      alert("¡Inventario lleno! No puedes guardar más frutas.");
+      return;
+    }
   }
 
-  const next = Math.max(0, current + amount);
-
-  if (next === 0) {
-    delete data[name];
-  } else {
-    data[name] = next;
-  }
+  data[name] = Math.max(0, current + amount);
 
   save();
   render();
 }
 
 function getImageCandidates(name) {
-  const base =
-    "https://raw.githubusercontent.com/blackxscripts/blox-fruits/main/";
-
-  const normalName = name.replaceAll(" ", "_");
-
-  const alternatives = {
+  const specialImages = {
     "Creation": ["Creation_Fruit.png"],
     "Lightning": ["Lightning_Fruit.png", "Rumble_Fruit.png"],
     "Pain": ["Pain_Fruit.png", "Paw_Fruit.png"],
@@ -497,96 +343,70 @@ function getImageCandidates(name) {
     ]
   };
 
-  const names = alternatives[name] || [
-    normalName + "_Fruit.png"
+  const files = specialImages[name] || [
+    name.replaceAll(" ", "_") + "_Fruit.png"
   ];
 
-  return names.map(file => base + encodeURIComponent(file));
+  return files.map(file =>
+    "https://raw.githubusercontent.com/blackxscripts/blox-fruits/main/" + file
+  );
 }
 
 function updateDays() {
-  const value = startDateInput.value;
-  const output = document.getElementById("daysCount");
+  const start = startDateInput.value;
 
-  if (!value) {
-    output.textContent = "Selecciona una fecha para comenzar.";
+  if (!start) {
+    document.getElementById("daysPassed").textContent = "Sin fecha";
     return;
   }
 
-  const start = new Date(value + "T00:00:00");
+  const startDate = new Date(start + "T00:00:00");
   const today = new Date();
-
   today.setHours(0, 0, 0, 0);
 
-  const difference = Math.floor(
-    (today - start) / 86400000
-  );
+  const difference = Math.floor((today - startDate) / 86400000) + 1;
 
-  if (difference < 0) {
-    output.textContent = "La fecha todavía no ha llegado.";
-    return;
-  }
-
-  const days = difference + 1;
-
-  output.textContent =
-    "Llevas " + days + (days === 1 ? " día" : " días") + " registrando frutas.";
+  document.getElementById("daysPassed").textContent =
+    difference > 0 ? "Día " + difference : "Fecha futura";
 }
 
 function updateLimitDisplay() {
-  const enabled = limitEnabled.checked;
-  const capacity = Math.max(1, Number(capacityInput.value) || 1);
   const total = inventoryTotal();
+  const capacity = Math.max(1, Number(capacityInput.value) || 1);
 
-  const status = document.getElementById("limitStatus");
+  document.getElementById("capacityCount").textContent =
+    limitEnabled.checked ? total + "/" + capacity : total;
 
-  capacityInput.disabled = !enabled;
-
-  if (!enabled) {
-    status.textContent = "Límite desactivado.";
-    status.classList.remove("warning");
-    return;
-  }
-
-  status.textContent = total + " / " + capacity + " espacios ocupados.";
-
-  status.classList.toggle("warning", total >= capacity);
-
-  if (total >= capacity) {
-    status.textContent += " ¡Inventario lleno!";
-  }
+  document.getElementById("limitMessage").textContent =
+    limitEnabled.checked
+      ? (total >= capacity ? "Inventario lleno" : "Espacios disponibles: " + (capacity - total))
+      : "Límite desactivado";
 }
 
 function render() {
+  fruitGrid.innerHTML = "";
+
   const data = getData();
-  const grid = document.getElementById("fruitGrid");
-
-  const search = document
-    .getElementById("search")
-    .value.toLowerCase();
-
-  grid.innerHTML = "";
-
-  let total = 0;
-  let different = 0;
+  const search = searchInput.value.toLowerCase();
 
   fruits.forEach(name => {
-    const count = Number(data[name] || 0);
-
-    total += count;
-
-    if (count > 0) different++;
-
     if (!name.toLowerCase().includes(search)) return;
+
+    const count = data[name] || 0;
 
     const card = document.createElement("div");
     card.className = "fruit";
 
-    const img = document.createElement("img");
-    img.alt = name;
+    // Verde solo si la fruta está guardada en el inventario.
+    if (currentTab === "inventory" && count > 0) {
+      card.classList.add("occupied");
+    }
 
+    const img = document.createElement("img");
     const candidates = getImageCandidates(name);
     let imageIndex = 0;
+
+    img.src = candidates[imageIndex];
 
     img.onerror = function() {
       imageIndex++;
@@ -598,49 +418,61 @@ function render() {
       }
     };
 
-    img.src = candidates[0];
+    const fruitName = document.createElement("div");
+    fruitName.className = "fruit-name";
+    fruitName.textContent = name;
 
-    const info = document.createElement("div");
-    info.className = "fruit-info";
-
-    const title = document.createElement("div");
-    title.className = "fruit-name";
-    title.textContent = name;
-
-    const amount = document.createElement("div");
-    amount.className = "count";
-    amount.textContent = "Cantidad: " + count;
+    const countDisplay = document.createElement("div");
+    countDisplay.className = "count";
+    countDisplay.textContent = count;
 
     const controls = document.createElement("div");
     controls.className = "controls";
 
     const minus = document.createElement("button");
-    minus.className = "remove";
     minus.textContent = "−";
     minus.onclick = () => updateFruit(name, -1);
 
     const plus = document.createElement("button");
-    plus.className = "add";
     plus.textContent = "+";
     plus.onclick = () => updateFruit(name, 1);
 
-    controls.append(minus, plus);
-    info.append(title, amount, controls);
-    card.append(img, info);
-    grid.append(card);
+    controls.appendChild(minus);
+    controls.appendChild(plus);
+
+    card.appendChild(img);
+    card.appendChild(fruitName);
+    card.appendChild(countDisplay);
+    card.appendChild(controls);
+
+    fruitGrid.appendChild(card);
   });
 
-  if (grid.children.length === 0) {
-    grid.innerHTML =
-      '<div class="empty">No se encontraron frutas.</div>';
-  }
+  const total = Object.values(data).reduce((sum, value) => sum + value, 0);
+  const unique = Object.values(data).filter(value => value > 0).length;
 
-  document.getElementById("total").textContent = total;
-  document.getElementById("different").textContent = different;
+  document.getElementById("totalCount").textContent = total;
+  document.getElementById("uniqueCount").textContent = unique;
 
   updateLimitDisplay();
   updateDays();
 }
+
+function changeTab(tab) {
+  currentTab = tab;
+
+  historyTab.classList.toggle("active", tab === "history");
+  inventoryTab.classList.toggle("active", tab === "inventory");
+
+  inventorySettings.classList.toggle("hidden", tab !== "inventory");
+
+  render();
+}
+
+historyTab.onclick = () => changeTab("history");
+inventoryTab.onclick = () => changeTab("inventory");
+
+searchInput.addEventListener("input", render);
 
 startDateInput.addEventListener("change", () => {
   localStorage.setItem("bf_start_date", startDateInput.value);
@@ -648,44 +480,36 @@ startDateInput.addEventListener("change", () => {
 });
 
 limitEnabled.addEventListener("change", () => {
-  localStorage.setItem(
-    "bf_limit_enabled",
-    limitEnabled.checked
-  );
-  render();
+  localStorage.setItem("bf_limit_enabled", limitEnabled.checked);
+  updateLimitDisplay();
 });
 
 capacityInput.addEventListener("change", () => {
-  let value = Math.floor(Number(capacityInput.value));
-
-  if (!Number.isFinite(value) || value < 1) value = 1;
-  if (value > 1000) value = 1000;
-
+  let value = Math.max(1, Math.min(1000, Number(capacityInput.value) || 1));
   capacityInput.value = value;
 
   localStorage.setItem("bf_capacity", value);
-  render();
+  updateLimitDisplay();
 });
 
-function resetCurrent() {
-  const confirmReset = confirm(
-    "¿Seguro que quieres borrar esta sección? Esta acción no se puede deshacer."
-  );
+document.getElementById("resetButton").onclick = () => {
+  const message = currentTab === "history"
+    ? "¿Seguro que quieres reiniciar todo el historial de gacha?"
+    : "¿Seguro que quieres vaciar tu inventario?";
 
-  if (!confirmReset) return;
+  if (!confirm(message)) return;
 
   if (currentTab === "history") {
-    history = {};
+    fruits.forEach(name => history[name] = 0);
   } else {
-    inventory = {};
+    fruits.forEach(name => inventory[name] = 0);
   }
 
   save();
   render();
-}
+};
 
 render();
-
 </script>
 </body>
 </html>
