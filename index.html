@@ -261,7 +261,10 @@ const $ = id => document.getElementById(id);
 
 $("startDate").value = localStorage.getItem("bf_start_date") || "";
 $("limitEnabled").checked = localStorage.getItem("bf_limit_enabled") === "true";
-$("capacityInput").value = localStorage.getItem("bf_capacity") || 40;
+
+// Corregir la capacidad guardada anteriormente.
+localStorage.setItem("bf_capacity", "41");
+$("capacityInput").value = 41;
 
 // Cuenta las copias de todas las frutas del inventario.
 function inventoryTotal() {
