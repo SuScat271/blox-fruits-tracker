@@ -142,8 +142,6 @@ input {
   background: #9b3b46;
 }
 
-.hidden { display: none; }
-
 .reset {
   display: block;
   margin: 25px auto;
@@ -170,6 +168,7 @@ input {
   <button class="tab active" id="historyTab" onclick="changeTab('history')">
     🎰 Historial de gacha
   </button>
+
   <button class="tab" id="inventoryTab" onclick="changeTab('inventory')">
     🎒 Inventario actual
   </button>
@@ -180,6 +179,7 @@ input {
     <strong id="total">0</strong>
     Frutas totales
   </div>
+
   <div class="stat">
     <strong id="different">0</strong>
     Variedades
@@ -200,6 +200,7 @@ input {
 </button>
 
 <script>
+
 const fruits = [
   "Rocket", "Spin", "Blade", "Spring", "Bomb",
   "Smoke", "Spike", "Flame", "Ice", "Sand",
@@ -225,8 +226,13 @@ function save() {
 function changeTab(tab) {
   currentTab = tab;
 
-  document.getElementById("historyTab").classList.toggle("active", tab === "history");
-  document.getElementById("inventoryTab").classList.toggle("active", tab === "inventory");
+  document.getElementById("historyTab").classList.toggle(
+    "active", tab === "history"
+  );
+
+  document.getElementById("inventoryTab").classList.toggle(
+    "active", tab === "inventory"
+  );
 
   render();
 }
@@ -251,10 +257,56 @@ function updateFruit(name, amount) {
   render();
 }
 
+// Nombres alternativos para encontrar imágenes
+function getImageCandidates(name) {
+
+  const base =
+    "https://raw.githubusercontent.com/blackxscripts/blox-fruits/main/";
+
+  const normalName = name.replaceAll(" ", "_");
+
+  const alternatives = {
+    "Creation": [
+      "Creation_Fruit.png"
+    ],
+
+    "Lightning": [
+      "Lightning_Fruit.png",
+      "Rumble_Fruit.png"
+    ],
+
+    "Pain": [
+      "Pain_Fruit.png",
+      "Paw_Fruit.png"
+    ],
+
+    "Magnet": [
+      "Magnet_Fruit.png"
+    ],
+
+    "Dragon": [
+      "Dragon_East_Fruit.png",
+      "Dragon_(East)_Fruit.png",
+      "Dragon_East.png",
+      "Dragon_Fruit.png"
+    ]
+  };
+
+  const names = alternatives[name] || [
+    normalName + "_Fruit.png"
+  ];
+
+  return names.map(file => base + encodeURIComponent(file));
+}
+
 function render() {
+
   const data = getData();
   const grid = document.getElementById("fruitGrid");
-  const search = document.getElementById("search").value.toLowerCase();
+
+  const search = document
+    .getElementById("search")
+    .value.toLowerCase();
 
   grid.innerHTML = "";
 
@@ -262,30 +314,40 @@ function render() {
   let different = 0;
 
   fruits.forEach(name => {
+
     const count = Number(data[name] || 0);
 
     total += count;
-    if (count > 0) different++;
 
-    if (!name.toLowerCase().includes(search)) return;
+    if (count > 0) {
+      different++;
+    }
 
-    const imageName = {
-      "Lightning": "Rumble",
-      "Pain": "Paw",
-      "Creation": "Barrier"
-    }[name] || name;
-
-    const imageUrl =
-      "https://raw.githubusercontent.com/blackxscripts/blox-fruits/main/" +
-      imageName.replaceAll(" ", "_") + "_Fruit.png";
+    if (!name.toLowerCase().includes(search)) {
+      return;
+    }
 
     const card = document.createElement("div");
     card.className = "fruit";
 
     const img = document.createElement("img");
-    img.src = imageUrl;
     img.alt = name;
-    img.onerror = () => img.style.display = "none";
+
+    // Prueba distintas direcciones si una imagen falla
+    const imageCandidates = getImageCandidates(name);
+    let imageIndex = 0;
+
+    img.onerror = function() {
+      imageIndex++;
+
+      if (imageIndex < imageCandidates.length) {
+        img.src = imageCandidates[imageIndex];
+      } else {
+        img.style.display = "none";
+      }
+    };
+
+    img.src = imageCandidates[0];
 
     const info = document.createElement("div");
     info.className = "fruit-info";
@@ -312,13 +374,16 @@ function render() {
     plus.onclick = () => updateFruit(name, 1);
 
     controls.append(minus, plus);
+
     info.append(title, amount, controls);
     card.append(img, info);
+
     grid.append(card);
   });
 
   if (grid.children.length === 0) {
-    grid.innerHTML = '<div class="empty">No se encontraron frutas.</div>';
+    grid.innerHTML =
+      '<div class="empty">No se encontraron frutas.</div>';
   }
 
   document.getElementById("total").textContent = total;
@@ -326,6 +391,7 @@ function render() {
 }
 
 function resetCurrent() {
+
   const confirmReset = confirm(
     "¿Seguro que quieres borrar esta sección? Esta acción no se puede deshacer."
   );
@@ -343,6 +409,7 @@ function resetCurrent() {
 }
 
 render();
+
 </script>
 
 </body>
